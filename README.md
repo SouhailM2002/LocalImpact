@@ -55,6 +55,8 @@ Run these commands from the repository root with pnpm:
 
 Run lint for one workspace with `pnpm --filter @localimpact/domain lint`, replacing the package name with `@localimpact/application`, `@localimpact/infra`, `@localimpact/db`, `@localimpact/ui`, `@localimpact/config`, or `@localimpact/web`. The shared ESLint rules live in `packages/config/eslint.config.mjs`; the root `eslint.config.mjs` exposes them to every workspace.
 
+For the full Windows PowerShell command reference—including setup, app startup, tests, database tasks, quality checks, and Docker Compose deployment—see [COMMANDS.md](./COMMANDS.md).
+
 ## Local Development
 
 Requirements: Node.js `20.19+`, `22.13+`, or `24+`; pnpm `10`; and Docker with Compose. The database integration and browser tests also require Docker.

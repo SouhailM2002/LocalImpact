@@ -5,6 +5,9 @@ ENV PATH="$PNPM_HOME:$PATH"
 WORKDIR /workspace
 
 RUN corepack enable
+RUN apt-get update \
+    && apt-get install --no-install-recommends -y openssl \
+    && rm -rf /var/lib/apt/lists/*
 COPY . .
 RUN pnpm install --frozen-lockfile
 RUN DATABASE_URL="postgresql://build:build@localhost:5432/localimpact?schema=public" \
@@ -22,6 +25,9 @@ ENV HOSTNAME="0.0.0.0"
 ENV PORT="3000"
 WORKDIR /app
 
+RUN apt-get update \
+    && apt-get install --no-install-recommends -y openssl \
+    && rm -rf /var/lib/apt/lists/*
 RUN groupadd --system --gid 1001 nodejs \
     && useradd --system --uid 1001 --gid nodejs nextjs
 

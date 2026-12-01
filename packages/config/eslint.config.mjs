@@ -12,7 +12,14 @@ const reactConfig = eslintReact.configs["recommended-typescript"];
 
 export default tseslint.config(
   {
-    ignores: ["**/node_modules/**", "**/.next/**", "**/dist/**", "**/coverage/**", "**/*.tsbuildinfo"],
+    ignores: [
+      "**/node_modules/**",
+      "**/.next/**",
+      "**/.next-*/**",
+      "**/dist/**",
+      "**/coverage/**",
+      "**/*.tsbuildinfo",
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked.map((config) => ({
